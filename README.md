@@ -4,7 +4,7 @@
 
 Researched, designed and built end to end by **Liat Inbar Reis**: from user research and Figma design to a working app, built with AI coding tools.
 
-**▶ Try it:** https://inbarliat4-stack.github.io/coffeenet/ (on a phone, or a narrow browser window). Tap **Try the demo account** to skip sign-up.
+**▶ Try it:** https://liatinbar.github.io/coffeenet/ (on a phone, or a narrow browser window). Tap **Try the demo account** to skip sign-up.
 
 <p>
   <img src="docs/welcome.png" width="240" alt="Welcome screen">
