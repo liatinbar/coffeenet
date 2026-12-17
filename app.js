@@ -442,7 +442,7 @@
           </div>
           <button class="fav-btn" data-act="fav" data-id="${c.id}" aria-pressed="${fav}" aria-label="${fav ? "Remove from" : "Add to"} favourites">${I.heartSm(fav)}</button>
         </div>
-        <p class="cafe-blurb">${esc(c.blurb || "HI! Welcome to my CoFFeNet shop.")}<b>Can’t wait to get you a coffee.</b></p>
+        <p class="cafe-blurb">${esc(c.blurb || "HI! Welcome to my CoFFeeNet shop.")}<b>Can’t wait to get you a coffee.</b></p>
         <div class="cafe-facts">
           <div class="row">${I.clock}<div>${hours.map(esc).join("<br>")}</div></div>
           <div class="row" style="align-items:center"><span class="rating-stars">${stars}</span><span>${c.rating.toFixed(1)} / ${c.orders} Previous orders</span></div>
@@ -987,7 +987,7 @@
       session.wizard = m
         ? JSON.parse(JSON.stringify({ name: m.name, addr: m.addr, blurb: m.blurb, menuSel: m.menuSel, others: m.others, food: m.food || { "Today’s cake": { on: false, price: 10 }, Croissant: { on: false, price: 15 } }, pick: m.pick || "other", apt: m.apt || "", sugar: m.sugar, milks: m.milks, days: m.days, dayList: m.dayList || [], slots: m.slots, otherHours: m.otherHours, note: m.note }))
         : {
-            name: "", addr: "", blurb: "HI! Welcome to my CoFFeNet shop.",
+            name: "", addr: "", blurb: "HI! Welcome to my CoFFeeNet shop.",
             menuSel: Object.fromEntries([...BASE_MENU.hot, ...BASE_MENU.cold].map(([n, p]) => [n, { on: false, price: p }])),
             others: [{ name: "", price: "" }, { name: "", price: "" }, { name: "", price: "" }],
             food: { "Today’s cake": { on: false, price: 10 }, Croissant: { on: false, price: 15 } }, pick: "door", apt: "",
