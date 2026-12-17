@@ -97,7 +97,7 @@ img { display: block; max-width: 100%; }
 .appbar {
   height: 56px; flex: none;
   display: flex; align-items: center; justify-content: space-between;
-  padding: 0 18px 0 14px; background: var(--white); position: relative; z-index: 5;
+  padding: 0 18px 0 14px; background: transparent; position: relative; z-index: 5;
 }
 .appbar .actions { display: flex; gap: 8px; }
 .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--plum); position: relative; }
@@ -442,7 +442,9 @@ textarea.input { height: auto; min-height: 84px; padding: 10px 14px; line-height
 .check-col { display: flex; flex-direction: column; gap: 10px; }
 .hours { display: flex; flex-wrap: wrap; gap: 10px 18px; }
 
-/* profile */
+/* profile: beige runs up behind the see-through header and the phone status bar */
+.screen.profile { background: var(--beige); }
+@media (max-width: 500px) { body.beige-top { background: var(--beige); } }
 .profile .body { background: var(--beige); padding: 0 30px 20px; }
 .profile h1 { font: 700 20px/1 var(--f-head); color: var(--plum); margin: 38px 0 22px; }
 .p-row { display: flex; align-items: center; gap: 16px; padding: 4px 0 22px; border-bottom: 1px solid #111; text-decoration: none; }
