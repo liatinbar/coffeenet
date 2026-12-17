@@ -99,6 +99,8 @@ img { display: block; max-width: 100%; }
   display: flex; align-items: center; justify-content: space-between;
   padding: 0 18px 0 14px; background: transparent; position: relative; z-index: 5;
 }
+.appbar { transition: box-shadow .18s ease-out; }
+.appbar.scrolled { box-shadow: 0 3px 4px -1px rgba(60, 10, 30, .18); }
 .appbar .actions { display: flex; gap: 8px; }
 .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--plum); position: relative; }
 .icon-btn:hover { background: var(--blush); }
@@ -274,7 +276,12 @@ img { display: block; max-width: 100%; }
 .pin.dim { opacity: .3; }
 .pin:focus-visible { outline: 3px solid var(--pink); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .pin:hover { background: var(--pink); } }
-.me img { width: 46px; height: 68px; }
+/* you are here: a flat dot with a soft halo, so it never reads as another coffee place */
+.me::before, .me::after { content: ""; position: absolute; inset: -13px; border-radius: 50%; background: rgba(255, 0, 107, .16); }
+.me::after { animation: here 2.4s cubic-bezier(.23,1,.32,1) infinite; }
+.me i { position: absolute; inset: 0; z-index: 1; border-radius: 50%; background: var(--pink); border: 3.5px solid var(--white); box-shadow: 0 1px 5px rgba(60, 10, 30, .4); }
+@keyframes here { from { transform: scale(.4); opacity: 1; } to { transform: scale(1.35); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .me::after { animation: none; opacity: 0; } }
 .callout { width: 150px; }
 .callout button { display: flex; align-items: center; gap: 9px; width: 100%; height: 48px; padding: 0 12px; background: var(--blush); border-radius: 3px; box-shadow: 0 2px 8px rgba(60,10,30,.22); text-align: left; font-family: var(--f-head); color: var(--plum); }
 .leaflet-container .callout img { width: 24px !important; height: 24px; flex: none; }
@@ -444,6 +451,7 @@ textarea.input { height: auto; min-height: 84px; padding: 10px 14px; line-height
 
 /* profile: beige runs up behind the see-through header and the phone status bar */
 .screen.profile { background: var(--beige); }
+.screen.order-top { background: linear-gradient(var(--beige) 0 var(--sb), var(--white) var(--sb)); }
 @media (max-width: 500px) { body.beige-top { background: var(--beige); } }
 .profile .body { background: var(--beige); padding: 0 30px 20px; }
 .profile h1 { font: 700 20px/1 var(--f-head); color: var(--plum); margin: 38px 0 22px; }

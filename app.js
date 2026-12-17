@@ -69,12 +69,25 @@
   // Eshkol isn't a street in this part of town, so Fun Cafe keeps its spot from the design
   const placeCafe = (c) => { const s = c.id === "fun" ? null : CNMap.findStreet(c.addr); c.ll = (s && CNMap.streetPoint(s, c.near || HOME)) || CNMap.snap(c.near || HOME).ll; };
   const HOME = [32.0846, 34.7738]; // where the design puts the user
+  // a seller's own shop never sits on top of the user or another shop: look around the block, on its own street first
+  function placeOwn(c) {
+    const others = CAFES.map((o) => { if (!o.ll) placeCafe(o); return o.ll; });
+    const clear = (p) => CNMap.dist(p, HOME) > 170 && others.every((o) => CNMap.dist(p, o) > 170);
+    const street = CNMap.findStreet(c.addr), at = street && CNMap.streetPoint(street, HOME);
+    if (at && clear(at)) { c.ll = at; return; }
+    for (const name of street ? [street, undefined] : [undefined])
+      for (const m of [200, 240, 290, 350]) for (let k = 0; k < 12; k++) {
+        const a = ((200 + k * 30) * Math.PI) / 180, p = CNMap.snap([HOME[0] + (m * Math.sin(a)) / 111320, HOME[1] + (m * Math.cos(a)) / 94330], name);
+        if (p && clear(p.ll)) { c.ll = p.ll; return; }
+      }
+    placeCafe(c);
+  }
   const REVIEWERS = ["av-cup.png", "av-avi.png", "av-dan.png", "av-fun.png"];
 
   const allCafes = () => (S.myShop ? [...CAFES, S.myShop] : CAFES);
   function refreshKm() {
     allCafes().forEach((c) => {
-      if (!c.ll) placeCafe(c);
+      if (!c.ll) (c.id === "mine" ? placeOwn : placeCafe)(c);
       const r = CNMap.route(session.me.ll, c.ll, "walk");
       if (r) c.km = Math.max(0.1, Math.round(r.km * 10) / 10);
       if (c.id !== "mine") c.rating = ratingOf(c);
@@ -481,7 +494,7 @@
           <button data-act="qty" data-d="1" aria-label="Add one ${esc(n)}">+</button>
         </span>
       </div>`;
-    return screen("has-tabs", `
+    return screen("order-top has-tabs", `
       <header class="appbar" style="background:var(--beige)">
         <a href="#/home" aria-label="CoFFeeNet home">${logo()}</a>
         <div class="actions"><a class="icon-btn" href="#/cafe/${c.id}" aria-label="Close">${I.close}</a></div>
@@ -1138,12 +1151,18 @@
     }
     app.innerHTML = html;
     // the phone paints its status bar from these colours: beige on screens that are beige at the top
-    const beigeTop = !!app.querySelector(".screen.splash, .screen.profile, .screen.beige:not(:has(> .titlebar:first-child))");
+    const beigeTop = !!app.querySelector(".screen.splash, .screen.profile, .screen.order-top, .screen.beige:not(:has(> .titlebar:first-child))");
     document.body.classList.toggle("beige-top", beigeTop);
     document.querySelector('meta[name="theme-color"]').content = beigeTop ? "#e4d5c3" : "#ffffff";
     const body = app.querySelector(".body"); if (body) body.scrollTop = 0;
     mount(name, a, b);
   }
+
+  // once a page scrolls, its header gets an edge, so text passing under it never looks cut off
+  app.addEventListener("scroll", (e) => {
+    const bar = e.target.classList && e.target.classList.contains("body") && e.target.previousElementSibling;
+    if (bar && bar.classList.contains("appbar")) bar.classList.toggle("scrolled", e.target.scrollTop > 2);
+  }, true);
 
   /* per-screen wiring that can't be done with click delegation */
   function mount(name, a, b) {
@@ -1170,7 +1189,7 @@
     const matches = (c) => (!st.best || c.rating >= 4.7) && (!st.q || (c.name + " " + c.addr).toLowerCase().includes(st.q));
     const routeTo = (c) => CNMap.route(session.me.ll, c.ll, st.mode);
 
-    const me = L.marker(session.me.ll, { icon: L.divIcon({ className: "me", html: `<img src="${IMG}pin-me.png" alt="">`, iconSize: [46, 68], iconAnchor: [23, 60] }), keyboard: false, interactive: false, zIndexOffset: 500 }).addTo(map);
+    const me = L.marker(session.me.ll, { icon: L.divIcon({ className: "me", html: "<i></i>", iconSize: [22, 22] }), keyboard: false, interactive: false, zIndexOffset: 500 }).addTo(map);
     const line = L.polyline([], { className: "route", color: "#1d1d1f", weight: 2.5, dashArray: "5 5", interactive: false }).addTo(map);
     const pins = new Map();
     let callout = null;
@@ -1431,7 +1450,7 @@
       note: w.pick === "door" ? `Hi! Please pick up your order at my door, apartment ${w.apt.trim()}.` : w.pick === "shop" ? `Hi! Please pick up your order at ${w.addr.trim()}.` : w.note.trim(), blurb: w.blurb.trim(),
     };
     if (was) Object.assign(S.myShop, { orders: was.orders || 0, reviews: was.reviews || [], rating: was.rating, open: was.open });
-    placeCafe(S.myShop); refreshKm();
+    placeOwn(S.myShop); refreshKm();
     session.wizard = null;
     save();
     if (was) { go("#/cafe/mine"); snack("Your shop was updated"); } else go("#/congrats");
