@@ -285,9 +285,9 @@
     </div>`);
 
   const INTRO = [
-    { art: "onb-cup.png", w: 185, h: "What do we do?", p: ["CoFFeNet is a coffee marketplace that empowers its community members to create an alternative to the high cost of coffee in TLV."] },
-    { art: "onb-machine.png", w: 140, h: "How can I do it?", p: ["Weather you own a fancy coffee machine, a brilliant Makineta or only a kettle - It doesn’t matter...", "As long as you can make a cup of coffee, and willing to make one for another coffee lover - You are welcome to join CoFFeeNet’s community !"] },
-    { art: "onb-moka.png", w: 165, h: "Why should I do it?", p: ["Take part in creating an affordable coffee experience so that you and other coffee lovers can enjoy coffee anywhere, for a fraction of the price."] },
+    { art: "onb-cup.png", w: 185, h: "What do we do?", cta: "Hmm, interesting", p: ["CoFFeeNet is a coffee marketplace that empowers its community members to create an alternative to the high cost of coffee in TLV."] },
+    { art: "onb-machine.png", w: 140, h: "How can I do it?", cta: "Cool, I’m ready", p: ["Whether you own a fancy coffee machine, a brilliant Makineta or only a kettle - It doesn’t matter...", "As long as you can make a cup of coffee, and willing to make one for another coffee lover - You are welcome to join CoFFeeNet’s community!"] },
+    { art: "onb-moka.png", w: 165, h: "Why should I do it?", cta: "Sounds good", p: ["Take part in creating an affordable coffee experience so that you and other coffee lovers can enjoy coffee anywhere, for a fraction of the price."] },
   ];
   R.intro = (i) => {
     i = Math.max(0, Math.min(2, Number(i) || 0));
@@ -300,7 +300,7 @@
         <h2>${s.h}</h2>
         ${s.p.map((p) => `<p>${p}</p>`).join("")}
         <div class="dots" aria-label="Step ${i + 1} of 3">${[0, 1, 2].map((d) => `<span class="${d === i ? "on" : ""}"></span>`).join("")}</div>
-        <a class="btn btn-primary cta" href="${i < 2 ? `#/intro/${i + 1}` : after}">Cool, I’m ready</a>
+        <a class="btn btn-primary cta" href="${i < 2 ? `#/intro/${i + 1}` : after}">${s.cta}</a>
         ${i < 2 ? `<a class="link-btn skip" href="${after}">Skip ${I.next}</a>` : `<span class="link-btn skip ghost" aria-hidden="true">Skip</span>`}
       </div>`);
   };
