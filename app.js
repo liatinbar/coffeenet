@@ -1153,6 +1153,7 @@
     // the phone paints its status bar from these colours: beige on screens that are beige at the top
     const beigeTop = !!app.querySelector(".screen.splash, .screen.profile, .screen.order-top, .screen.beige:not(:has(> .titlebar:first-child))");
     document.body.classList.toggle("beige-top", beigeTop);
+    document.documentElement.classList.toggle("beige-top", beigeTop);
     document.querySelector('meta[name="theme-color"]').content = beigeTop ? "#e4d5c3" : "#ffffff";
     const body = app.querySelector(".body"); if (body) body.scrollTop = 0;
     mount(name, a, b);

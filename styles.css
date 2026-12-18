@@ -101,7 +101,8 @@ img { display: block; max-width: 100%; }
 }
 .appbar { transition: box-shadow .18s ease-out; }
 .appbar.in-flow { margin: -22px -30px 6px; text-align: left; }
-.appbar.scrolled { box-shadow: 0 3px 4px -1px rgba(60, 10, 30, .18); }
+/* scrolled: content fades out under the see-through header instead of being cut at a hard edge */
+.appbar.scrolled + .body { -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 22px); mask-image: linear-gradient(to bottom, transparent 0, #000 22px); }
 .appbar .actions { display: flex; gap: 8px; }
 .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--plum); position: relative; }
 .icon-btn:hover { background: var(--blush); }
@@ -162,7 +163,10 @@ img { display: block; max-width: 100%; }
 /* Positions in % of the screen height (design was 844px tall), so short screens keep the layout. */
 .splash .pt.moka { width: 82px; left: auto; right: 17px; top: 35.5%; }
 .splash .pt.cup1 { width: 45px; left: 91px; top: 57.8%; }
-.splash .center { position: absolute; top: 45.3%; left: 0; right: 0; display: flex; justify-content: center; text-decoration: none; }
+/* a soft beige clearing so the pattern never runs through the logo on shorter screens */
+.splash .center::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: 330px; height: 190px; transform: translate(-50%, -50%); background: radial-gradient(closest-side, var(--beige) 62%, rgba(228, 213, 195, 0)); }
+@media (max-height: 760px) { .splash .pt.bottom { bottom: calc(-28px - (760px - 100vh) * .6); } }
+.splash .center { isolation: isolate; position: absolute; top: 45.3%; left: 0; right: 0; display: flex; justify-content: center; text-decoration: none; }
 .splash .logo.xl .word { font-size: min(46px, 12.5vw); }
 .splash .logo .beans { animation: beat 1.4s ease-in-out infinite; }
 @keyframes beat { 0%, 100% { transform: translateX(28px) scale(1); } 50% { transform: translateX(28px) scale(1.12); } }
@@ -453,7 +457,7 @@ textarea.input { height: auto; min-height: 84px; padding: 10px 14px; line-height
 /* profile: beige runs up behind the see-through header and the phone status bar */
 .screen.profile { background: var(--beige); }
 .screen.order-top { background: linear-gradient(var(--beige) 0 var(--sb), var(--white) var(--sb)); }
-@media (max-width: 500px) { body.beige-top { background: var(--beige); } }
+@media (max-width: 500px) { body.beige-top, html.beige-top { background: var(--beige); } }
 .profile .body { background: var(--beige); padding: 0 30px 20px; }
 .profile h1 { font: 700 20px/1 var(--f-head); color: var(--plum); margin: 38px 0 22px; }
 .p-row { display: flex; align-items: center; gap: 16px; padding: 4px 0 22px; border-bottom: 1px solid #111; text-decoration: none; }
