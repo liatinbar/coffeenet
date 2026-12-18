@@ -1,5 +1,5 @@
 /* CoFFeeNet offline cache. Bump VERSION whenever app files change so phones pick up the update. */
-const VERSION = "coffeenet-v14";
+const VERSION = "coffeenet-v15";
 const IMGS = [
   "av-avi.png", "av-cofifi.png", "av-cup.png", "av-cupicon.svg", "av-dan.png", "av-decafe.png", "av-fun.png", "av-kef.png",
   "av-liat.png", "av-ron.png", "btn-best.png", "btn-locate.png", "cup-card.png", "cup-tab.png", "hero-cup.png", "logo-beans.png",
@@ -10,7 +10,7 @@ const IMGS = [
 const PRECACHE = ["./", "index.html", "styles.css", "app.js", "map.js", "assets/tlv-map.js", "vendor/leaflet.js", "vendor/leaflet.css", "manifest.webmanifest", ...IMGS.map((f) => "assets/img/" + f)];
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(VERSION).then((c) => c.addAll(PRECACHE.map((u) => new Request(u, { cache: "reload" })))).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
