@@ -495,12 +495,12 @@
         </span>
       </div>`;
     return screen("order-top has-tabs", `
-      <header class="appbar" style="background:var(--beige)">
-        <a href="#/home" aria-label="CoFFeeNet home">${logo()}</a>
-        <div class="actions"><a class="icon-btn" href="#/cafe/${c.id}" aria-label="Close">${I.close}</a></div>
-      </header>
       <div class="body">
         <div class="wave-top">
+          <header class="appbar in-flow">
+            <a href="#/home" aria-label="CoFFeeNet home">${logo()}</a>
+            <div class="actions"><a class="icon-btn" href="#/cafe/${c.id}" aria-label="Close">${I.close}</a></div>
+          </header>
           <div class="lead">Thanks for choosing <em>${esc(c.name)}</em><br>on <strong>CoFFee<b>Net</b></strong></div>
           <h1>Ready to place your order?</h1>
         </div>

@@ -100,6 +100,7 @@ img { display: block; max-width: 100%; }
   padding: 0 18px 0 14px; background: transparent; position: relative; z-index: 5;
 }
 .appbar { transition: box-shadow .18s ease-out; }
+.appbar.in-flow { margin: -22px -30px 6px; text-align: left; }
 .appbar.scrolled { box-shadow: 0 3px 4px -1px rgba(60, 10, 30, .18); }
 .appbar .actions { display: flex; gap: 8px; }
 .icon-btn { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; color: var(--plum); position: relative; }
